@@ -25,7 +25,7 @@ header{height:60px;display:flex;align-items:center;gap:10px;padding:0 14px;borde
 .btn svg{width:15px;height:15px}
 main{display:grid;grid-template-columns:1fr 340px;height:calc(100vh - 60px)}
 .stage{padding:14px;display:flex;min-width:0}
-#wrap{position:relative;flex:1;border:1px solid var(--ln2);border-radius:14px;overflow:hidden;background:#0d0618}
+#wrap{position:relative;flex:1;border:1px solid var(--ln2);border-radius:14px;overflow:hidden;background:#0d0618;min-height:220px}
 #cv,#ov{position:absolute;display:block}
 #ov{z-index:2;touch-action:none}
 #tb{position:absolute;top:10px;left:10px;z-index:5;display:flex;gap:6px;align-items:center;background:rgba(21,10,40,.85);border:1px solid var(--ln2);border-radius:10px;padding:5px}
@@ -33,15 +33,17 @@ main{display:grid;grid-template-columns:1fr 340px;height:calc(100vh - 60px)}
 .tool.on{color:#fff;background:linear-gradient(135deg,var(--v2),#7c3aed)}
 .tool svg{width:14px;height:14px}
 #cnt{font:600 11px ui-monospace,monospace;color:var(--te);padding:0 7px;border-left:1px solid var(--ln2)}
-#chip{position:absolute;left:10px;bottom:10px;z-index:5;display:flex;gap:7px;align-items:center;background:rgba(21,10,40,.85);border:1px solid var(--ln2);border-radius:9px;padding:6px 10px;font-size:11.5px;color:var(--mu)}
-#chip b{color:var(--tx)}
-#chip i{width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr)}
+#chip{position:absolute;left:10px;bottom:10px;z-index:5;display:flex;gap:7px;align-items:center;background:rgba(21,10,40,.85);border:1px solid var(--ln2);border-radius:9px;padding:6px 10px;font-size:11.5px;color:var(--mu);max-width:70%}
+#chip b{color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#chip i{width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 8px var(--gr);flex:none}
 #rec{position:absolute;top:10px;right:10px;z-index:6;display:none;align-items:center;gap:7px;background:rgba(30,6,20,.9);border:1px solid var(--re);border-radius:9px;padding:6px 11px;font:700 12px ui-monospace,monospace;color:#ffd7dd}
 #rec.on{display:flex}
 #rec i{width:8px;height:8px;border-radius:50%;background:var(--re);animation:rp 1.6s infinite}
 @keyframes rp{0%,100%{opacity:1}50%{opacity:.3}}
 #drop{position:absolute;inset:8px;z-index:7;border:2px dashed var(--te);border-radius:10px;background:rgba(45,212,191,.1);display:none;align-items:center;justify-content:center;font-weight:800;color:var(--te)}
 #drop.on{display:flex}
+#loadmsg{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;text-align:center;font:600 14px system-ui;color:var(--mu);padding:20px;background:rgba(13,6,24,.7)}
+#loadmsg.on{display:flex}
 aside{border-left:1px solid var(--ln);background:rgba(24,13,44,.8);overflow-y:auto;padding:14px;scrollbar-width:thin;scrollbar-color:var(--v2) var(--s1)}
 aside::-webkit-scrollbar{width:9px}
 aside::-webkit-scrollbar-track{background:var(--s1)}
@@ -92,7 +94,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:26px;background-ima
 #ed.none{opacity:.4;pointer-events:none}
 #none{font-size:12px;color:var(--di);text-align:center;padding:8px}
 .hide{display:none}
-#err{display:none;position:fixed;left:12px;right:12px;top:70px;z-index:99;background:#3a0d18;border:1px solid var(--re);color:#ffd7dd;border-radius:10px;padding:10px 12px;font:600 12px ui-monospace,monospace}
+#err{display:none;position:fixed;left:12px;right:12px;top:66px;z-index:99;background:#3a0d18;border:1px solid var(--re);color:#ffd7dd;border-radius:10px;padding:10px 12px;font:600 12px ui-monospace,monospace}
 #toast{position:fixed;left:50%;bottom:16px;transform:translate(-50%,12px);z-index:98;background:var(--s2);border:1px solid var(--vi);border-radius:11px;padding:10px 15px;font-size:13px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;max-width:86vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #toast.ok{border-color:var(--gr)}#toast.err{border-color:var(--re)}
@@ -111,7 +113,7 @@ aside{border-left:none;border-top:1px solid var(--ln);overflow:visible}
 <header>
   <div class="logo"><i></i><span>ОЖИВ<em>ЛЯЛКА</em></span></div>
   <label class="btn pri" for="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0l-4 4m4-4l4 4"/><path d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg><span class="bt">Загрузить фото</span></label>
-  <input type="file" id="file" accept="image/*" hidden>
+  <input type="file" id="file" accept="image/*,.jpg,.jpeg,.png,.webp,.gif,.bmp,.heic,.heif" hidden>
   <button class="btn" id="bDemo" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 109-9"/><path d="M3 4v5h5"/></svg><span class="bt">Демо</span></button>
   <button class="btn" id="bPause" type="button"><svg id="iPa" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg><svg id="iPl" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M7 4.8v14.4a1 1 0 001.5.86l12-7.2a1 1 0 000-1.72l-12-7.2A1 1 0 007 4.8z"/></svg><span class="bt" id="pLbl">Пауза</span></button>
 </header>
@@ -119,6 +121,7 @@ aside{border-left:none;border-top:1px solid var(--ln);overflow:visible}
   <section class="stage">
     <div id="wrap">
       <canvas id="cv"></canvas><canvas id="ov"></canvas>
+      <div id="loadmsg"></div>
       <div id="tb">
         <button class="tool on" id="tDraw" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Рисовать</button>
         <button class="tool" id="tEdit" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3l7 17 2.5-7 7-2.5z"/></svg>Правка</button>
@@ -183,15 +186,17 @@ aside{border-left:none;border-top:1px solid var(--ln);overflow:visible}
 </main>
 <div id="toast"></div>
 <script>
-window.addEventListener('error',function(e){var d=document.getElementById('err');d.style.display='block';d.textContent='Ошибка: '+(e.message||'неизвестно')+' (строка '+(e.lineno||'?')+')';});
 (function(){
 'use strict';
+var errShown=false;
+function showErr(m){if(errShown)return;errShown=true;var d=document.getElementById('err');d.style.display='block';d.textContent=m;}
+window.addEventListener('error',function(e){showErr('Ошибка: '+(e.message||'?')+' (стр.'+(e.lineno||'?')+')');});
 var TAU=Math.PI*2,DEG=Math.PI/180,MAXR=12;
 function $(id){return document.getElementById(id)}
 var cv=$('cv'),ov=$('ov'),wrap=$('wrap');
 var ctx=cv.getContext('2d'),octx=ov.getContext('2d');
 var dpr=Math.min(2,window.devicePixelRatio||1);
-var W=0,H=0,src=null,FIT={s:1};
+var W=0,H=0,src=null,FIT={s:1},SAFE=false;
 var regions=[],selId=null,uid=1,ci=0,tool='draw';
 var paused=false,t=0,last=0,drag=null,undo=[];
 var COL=['#a78bfa','#2dd4bf','#fbbf24','#f472b6','#60a5fa','#4ade80','#fb7185','#fb923c'];
@@ -205,7 +210,8 @@ function toast(m,c){var e=$('toast');e.textContent=m;e.className='show '+(c||'')
 function dl(b,n){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
 function sel(){for(var i=0;i<regions.length;i++)if(regions[i].id===selId)return regions[i];return null}
 function pu(){undo.push(JSON.stringify({r:regions,s:selId}));if(undo.length>40)undo.shift()}
-function doUndo(){if(!undo.length){toast('Нечего отменять');return}var s=JSON.parse(undo.pop());regions=s.r;selId=s.s;sync();toast('Отменено','ok')}
+function doUndo(){if(!undo.length){toast('Нечего отменять');return}var s=JSON.parse(undo.pop());regions=s.r;selId=s.s;SAFE=false;sync();toast('Отменено','ok')}
+function msg(on,text){var m=$('loadmsg');if(on){m.textContent=text;m.classList.add('on')}else m.classList.remove('on')}
 function demo(){
   var c=document.createElement('canvas');c.width=200;c.height=140;var g=c.getContext('2d');
   var gr=g.createLinearGradient(0,0,0,140);gr.addColorStop(0,'#0a0518');gr.addColorStop(.5,'#33205c');gr.addColorStop(.75,'#4b2a6e');gr.addColorStop(1,'#152449');
@@ -230,15 +236,6 @@ function seed(){ci=0;
 }
 function setSrc(img,name,fp){
   var mx=4096,w=img.width||img.naturalWidth,h=img.height||img.naturalHeight;
-  var k=Math.min(1,mx/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
-  var c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(img,0,0,w,h);
-  src=c;if(fp===true)G.pixel=true;else if(fp===false)G.pixel=false;else G.pixel=(w<=400);
-  $('cName').textContent=name;$('cSize').textContent=w+'×'+h;
-  regions.forEach(function(r){r._k=null;r._mk=null;r._fc=null});
-  resize();expInfo();
-}
-function resize(){
-  if(!src)return;var ww=wrap.clientWidth,wh=wrap.clientHeight;if(ww<2||wh<2)return;
-  var s=Math.min(ww/src.width,wh/src.height),dw=Math.round(src.width*s),dh=Math.round(src.height*s);
-  W=dw;H=dh;FIT.s=s;var l=Math.round((ww-dw)/2),tp=Math.round((wh-dh)/2);
-  [cv,ov].forEach(function(c){c.style.width=dw+'px';c.style.height=dh+'px';c.style.left=l+'px';c.style.top=tp+'px';c.width=Math.round(dw*dpr
+  if(!w||!h){toast('Пустое изображение','err');return false}
+  var k=Math.min(1,mx/Math.max(w,h));w=Math.max(1,Math.round(w*k));h=Math.max(1,Math.round(h*k));
+  var c=document.createElement('canvas');c.width=w;c.height=h;var g=c.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothin
