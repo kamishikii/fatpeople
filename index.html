@@ -15,6 +15,11 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html,body{height:100%}
+  html{scrollbar-width:thin;scrollbar-color:var(--vio2) var(--bg1)}
+  body::-webkit-scrollbar{width:11px}
+  body::-webkit-scrollbar-track{background:var(--bg1)}
+  body::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--vio),var(--teal));border-radius:8px;border:2px solid var(--bg1)}
+  body::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--vio2),var(--teal))}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);overflow:hidden;
     background:radial-gradient(1100px 600px at 85% -10%,rgba(139,92,246,.16),transparent 60%),
       radial-gradient(900px 700px at -10% 110%,rgba(45,212,191,.10),transparent 60%),
@@ -75,18 +80,23 @@
   #recBadge .rd{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);animation:recpulse 1.6s ease-in-out infinite}
   @keyframes recpulse{0%,100%{opacity:1}50%{opacity:.35}}
   #recFps{color:#ffb3c0;font-weight:600}
+  #recBar{position:absolute;top:0;left:0;right:0;height:3px;z-index:8;background:rgba(251,113,133,.16);display:none}
+  #recBar.on{display:block}
+  #recBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--mag),var(--vio));
+    box-shadow:0 0 12px rgba(251,113,133,.85);transition:width .18s linear}
   aside{border-left:1px solid var(--line);background:rgba(24,13,44,.72);overflow-y:auto;padding:16px 16px 26px;backdrop-filter:blur(8px);
     scrollbar-width:thin;scrollbar-color:var(--vio2) var(--surf)}
   aside::-webkit-scrollbar{width:10px}
   aside::-webkit-scrollbar-track{background:var(--surf);border-radius:8px}
   aside::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--vio),var(--teal));border-radius:8px;border:2px solid var(--surf)}
+  aside::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--vio2),var(--teal))}
   .group{background:var(--surf);border:1px solid var(--line);border-radius:var(--rad);padding:13px 14px 15px;margin-bottom:12px;--ac:var(--vio);animation:rise .55s ease both}
   .group:nth-child(2){animation-delay:.05s}.group:nth-child(3){animation-delay:.1s}.group:nth-child(4){animation-delay:.15s}.group:nth-child(5){animation-delay:.2s}
   @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   .g-head{display:flex;align-items:center;gap:8px;margin-bottom:11px}
   .g-head .gd{width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 9px var(--ac);flex:none}
   .g-head h2{font-size:11.5px;font-weight:800;letter-spacing:.15em;color:var(--mut);text-transform:uppercase}
-  .g-head .tag{margin-left:auto;font-size:10px;color:var(--dim);text-align:right}
+  .g-head .tag{margin-left:auto;font-size:10px;color:var(--dim);text-align:right;font-family:ui-monospace,monospace}
   .g-head .hbtns{margin-left:auto;display:flex;gap:6px}
   .hint{font-size:11.5px;color:var(--dim);line-height:1.55;margin-bottom:10px}
   .hint b{color:var(--mut);font-weight:600}
@@ -98,7 +108,7 @@
   input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:linear-gradient(90deg,var(--ac) var(--fill),#2a1b4a var(--fill))}
   input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;margin-top:-5px;background:#fff;border:3px solid var(--ac);box-shadow:0 0 10px var(--ac);transition:transform .15s}
   input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.2)}
-  input[type=range]::-moz-range-track{height:6px;background:#2a1b4a}
+  input[type=range]::-moz-range-track{height:6px;border-radius:4px;background:#2a1b4a}
   input[type=range]::-moz-range-progress{height:6px;background:var(--ac)}
   input[type=range]::-moz-range-thumb{width:11px;height:11px;border-radius:50%;background:#fff;border:3px solid var(--ac)}
   input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
@@ -146,6 +156,17 @@
   #regEditor.none{opacity:.4;pointer-events:none}
   #regNone{font-size:12px;color:var(--dim);text-align:center;padding:10px;line-height:1.6}
   .wave-only.hide{display:none}
+  #exportResult{margin-top:11px;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:var(--surf2);animation:rise .4s ease both}
+  #exportResult.hide{display:none}
+  #resVideo{display:block;width:100%;max-height:210px;background:#08040f;object-fit:contain}
+  .res-meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px 11px;font:600 11px/1.4 ui-monospace,monospace;color:var(--dim)}
+  .res-meta b{color:var(--txt);font-weight:700}
+  .res-meta .full{grid-column:1/-1}
+  .res-note{grid-column:1/-1;font:600 11px/1.55 system-ui;padding:8px 9px;border-radius:8px;margin-top:2px}
+  .res-note.ok{background:rgba(74,222,128,.12);color:#a9f7c4;border:1px solid rgba(74,222,128,.35)}
+  .res-note.warn{background:rgba(251,191,36,.12);color:#ffe3ab;border:1px solid rgba(251,191,36,.35)}
+  .res-note.err{background:rgba(251,113,133,.13);color:#ffc6ce;border:1px solid rgba(251,113,133,.4)}
+  #exportResult .btn-row{padding:0 11px 11px}
   .panel-foot{font-size:11px;color:var(--dim);text-align:center;line-height:1.8;padding:4px 6px}
   .panel-foot kbd{font:600 10px ui-monospace,monospace;background:var(--surf2);border:1px solid var(--line2);border-radius:5px;padding:2px 6px;color:var(--mut)}
   #toast{position:fixed;left:18px;bottom:18px;z-index:80;background:var(--surf2);border:1px solid var(--vio);border-radius:11px;padding:11px 16px;
@@ -161,6 +182,7 @@
     .btn{padding:9px 11px;font-size:12px}.btn .bt{display:none}
     #stageHint{display:none}#toolbar{top:8px;left:8px}.tool{padding:7px 9px}.tool .tl{display:none}
     #toast{left:50%;transform:translate(-50%,14px);bottom:14px}#toast.show{transform:translate(-50%,0)}
+    #recBadge{font-size:10.5px;padding:6px 9px}
   }
   @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 </style>
@@ -177,6 +199,7 @@
   <section class="stage-side">
     <div id="stageWrap">
       <canvas id="stage"></canvas><canvas id="overlay"></canvas>
+      <div id="recBar"><i></i></div>
       <div id="dropOverlay">Отпусти — оживим ✦</div>
       <div id="toolbar">
         <button class="tool active" id="tbDraw" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg><span class="tl">Рисовать</span></button>
@@ -239,15 +262,27 @@
       <div class="switch-row"><span>Пиксельный режим</span><label class="switch"><input type="checkbox" id="g-pixel" data-g="pixelate"><i></i></label></div>
     </div>
     <div class="group" style="--ac:var(--grn)">
-      <div class="g-head"><span class="gd"></span><h2>Сохранить</h2><span class="tag" id="recTag">—</span></div>
+      <div class="g-head"><span class="gd"></span><h2>Экспорт</h2><span class="tag" id="recTag">—</span></div>
       <div class="sel-row">
-        <div><span class="cap">Длина видео</span><select id="recDur"><option value="4">4 сек</option><option value="6" selected>6 сек</option><option value="10">10 сек</option></select></div>
-        <div><span class="cap">Разрешение (макс. сторона)</span><select id="recRes"><option value="1280">1280</option><option value="1920">1920</option><option value="2048" selected>2048</option><option value="4096">4096</option></select></div>
+        <div><span class="cap">Длина</span><select id="recDur"><option value="4">4 сек</option><option value="6" selected>6 сек</option><option value="10">10 сек</option><option value="15">15 сек</option></select></div>
+        <div><span class="cap">Кадров в секунду</span><select id="recFpsSel"><option value="24">24 fps</option><option value="30" selected>30 fps</option><option value="60">60 fps</option></select></div>
       </div>
-      <p class="hint">Видео и PNG пишутся с <b>отдельного канваса в разрешении фото</b>, а не с экрана. Следи за fps в бейдже записи: если падает ниже 25 — уменьши разрешение или число областей.</p>
+      <div class="sel-row">
+        <div><span class="cap">Разрешение (макс. сторона)</span><select id="recRes"><option value="640">640 · безопасно</option><option value="960">960</option><option value="1280" selected>1280</option><option value="1920">1920</option><option value="2048">2048</option><option value="4096">4096</option></select></div>
+        <div><span class="cap">Кодек</span><select id="recCodec"><option value="auto" selected>Авто</option><option value="vp8">VP8</option><option value="vp9">VP9</option></select></div>
+      </div>
+      <p class="hint">Пишется <b>отдельный канвас в разрешении фото</b>, не экран. Запись без чанков, а длина <b>вписывается прямо в файл</b> — Яндекс Браузер её сам не пишет. Если запись обрывается, снизь разрешение до 960 или 640: мобильный энкодер не тянет большие кадры.</p>
       <div class="btn-row">
         <button class="btn rec" id="btnRec" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg>Видео</button>
         <button class="btn teal" id="btnPng" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 17l5-4 3 2.5 4-3.5 4 3.5"/></svg>Кадр PNG</button>
+      </div>
+      <div id="exportResult" class="hide">
+        <video id="resVideo" playsinline controls muted loop></video>
+        <div class="res-meta" id="resMeta"></div>
+        <div class="btn-row">
+          <button class="btn primary" id="resSave" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0l-4-4m4 4l4-4"/><path d="M4 18v2h16v-2"/></svg>Скачать</button>
+          <button class="btn" id="resClose" type="button">Закрыть</button>
+        </div>
       </div>
     </div>
     <div class="panel-foot"><kbd>Пробел</kbd> пауза · <kbd>B</kbd> рисовать · <kbd>V</kbd> правка · <kbd>Del</kbd> удалить · <kbd>Ctrl+Z</kbd> отменить<br>всё офлайн, фото никуда не отправляется</div>
@@ -265,7 +300,8 @@ var dpr=Math.min(2,window.devicePixelRatio||1);
 var W=0,H=0,src=null,isDemo=true,demoCanvas=null,FIT={scale:1};
 var regions=[],selectedId=null,uid=1,colorIdx=0,tool='draw';
 var paused=false,t=0,last=performance.now(),drag=null,undoStack=[];
-var PXK=1,SEAM=.6,EXP=null,EXP_Q=26,frameNo=0,fpsCnt=0,fpsVal=0,fpsT=performance.now();
+var PXK=1,SEAM=.6,EXP=null,EXP_Q=26,expFrames=0;
+var frameNo=0,fpsCnt=0,fpsVal=0,fpsT=performance.now();
 var COLORS=['#a78bfa','#2dd4bf','#fbbf24','#f472b6','#60a5fa','#4ade80','#fb7185','#fb923c'];
 var TLABEL={breath:'Дыхание',wave:'Колыхание',flow:'Поток',twist:'Поворот'};
 var TDEF={breath:{strength:30,speed:24,dir:0,freq:35,feather:55},wave:{strength:42,speed:34,dir:15,freq:40,feather:45},flow:{strength:40,speed:30,dir:0,freq:30,feather:50},twist:{strength:30,speed:22,dir:0,freq:35,feather:50}};
@@ -276,8 +312,8 @@ function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a
 function hexRgb(h){var n=parseInt(h.slice(1),16);return[n>>16&255,n>>8&255,n&255]}
 function mix(h1,h2,k){var a=hexRgb(h1),b=hexRgb(h2);return'rgb('+Math.round(a[0]+(b[0]-a[0])*k)+','+Math.round(a[1]+(b[1]-a[1])*k)+','+Math.round(a[2]+(b[2]-a[2])*k)+')'}
 var toastT=0;
-function toast(m,c){var e=$('toast');e.textContent=m;e.className='show '+(c||'');clearTimeout(toastT);toastT=setTimeout(function(){e.className=''},2600)}
-function download(b,n){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)}
+function toast(m,c){var e=$('toast');e.textContent=m;e.className='show '+(c||'');clearTimeout(toastT);toastT=setTimeout(function(){e.className=''},3200)}
+function download(b,n){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},8000)}
 function sel(){for(var i=0;i<regions.length;i++)if(regions[i].id===selectedId)return regions[i];return null}
 function pushUndo(){undoStack.push(JSON.stringify({regions:regions,selectedId:selectedId}));if(undoStack.length>40)undoStack.shift()}
 function undo(){if(!undoStack.length){toast('Нечего отменять');return}var s=JSON.parse(undoStack.pop());regions=s.regions;selectedId=s.selectedId;clearCaches();syncAll();toast('Отменено','ok')}
@@ -344,7 +380,7 @@ function loadFile(f){if(recording){toast('Идёт запись — подожд
   var url=URL.createObjectURL(f),img=new Image();
   img.onload=function(){pushUndo();setSource(img,f.name||'Фото',false);regions=[];selectedId=null;isDemo=false;URL.revokeObjectURL(url);syncAll();toast('Фото загружено — нарисуй овал','ok')};
   img.onerror=function(){URL.revokeObjectURL(url);toast('Не открылось','err')};img.src=url;}
-/* displacement field (source px) */
+/* displacement field */
 function dispAt(x,y){var ax=0,ay=0;
   for(var i=0;i<regions.length;i++){var r=regions[i];if(!r.on||r.strength<=0||r.type==='flow')continue;
     var ddx=x-r.cx,ddy=y-r.cy;if(Math.abs(ddx)>r.rx||Math.abs(ddy)>r.ry)continue;
@@ -359,7 +395,6 @@ function dispAt(x,y){var ax=0,ay=0;
       ax+=c2*val;ay+=s2*val}}
   return[ax,ay];
 }
-/* triangle texture map */
 function tri(g,img,s0,s1,s2,d0,d1,d2){
   var x0=s0[0],y0=s0[1],x1=s1[0],y1=s1[1],x2=s2[0],y2=s2[1];
   var cx=(d0[0]+d1[0]+d2[0])/3,cy=(d0[1]+d1[1]+d2[1])/3;
@@ -558,9 +593,61 @@ document.addEventListener('keydown',function(e){var tag=(e.target.tagName||'').t
   else if(e.code==='KeyV'){tool='edit';syncTool()}
   else if(e.code==='Escape'){selectedId=null;syncAll()}
   else if(e.code==='Delete'||e.code==='Backspace'){var r=sel();if(r){pushUndo();regions=regions.filter(function(g){return g.id!==r.id});selectedId=null;syncAll();toast('Удалено — Ctrl+Z вернёт')}}});
-/* export: отдельный канвас в разрешении исходника */
+/* ---------- WebM: вписываем Duration прямо в файл (EBML) ---------- */
+function ebId(u8,p){var b=u8[p],len=1,mask=0x80;while(len<=4&&!(b&mask)){mask>>=1;len++}if(len>4)return null;var id=b;for(var i=1;i<len;i++)id=id*256+u8[p+i];return{len:len,id:id}}
+function ebSize(u8,p){var b=u8[p],len=1,mask=0x80;while(len<=8&&!(b&mask)){mask>>=1;len++}if(len>8)return null;var val=b&(mask-1),unk=(val===mask-1);for(var i=1;i<len;i++){var bb=u8[p+i];val=val*256+bb;if(bb!==0xFF)unk=false}return{len:len,size:val,unknown:unk}}
+function ebUint(u8,p,n){var v=0;for(var i=0;i<n;i++)v=v*256+u8[p+i];return v}
+function ebPutSize(u8,p,len,val){if(val>=Math.pow(2,7*len))return false;var b=new Array(len);for(var i=len-1;i>=0;i--){b[i]=val%256;val=Math.floor(val/256)}b[0]|=(1<<(8-len));for(i=0;i<len;i++)u8[p+i]=b[i];return true}
+function ebVoid(u8,hdr,idLen,szLen,size){var total=idLen+szLen+size;if(total<9)return;u8[hdr]=0xEC;if(!ebPutSize(u8,hdr+1,8,total-9))return;u8.fill(0,hdr+9,hdr+total)}
+function fixWebmDuration(buf,ms){
+  try{
+    var u8=new Uint8Array(buf),p=0,seg=null;
+    while(p<u8.length-8){
+      var a=ebId(u8,p);if(!a)break;var b=ebSize(u8,p+a.len);if(!b)break;var ds=p+a.len+b.len;
+      if(a.id===0x18538067){seg={szStart:p+a.len,szLen:b.len,start:ds,size:b.size,unknown:b.unknown};break}
+      if(b.unknown)break;p=ds+b.size;
+    }
+    if(!seg)return null;
+    var segEnd=seg.unknown?u8.length:Math.min(u8.length,seg.start+seg.size);
+    var q=seg.start,info=null,seek=null,cues=null;
+    while(q<segEnd-8){
+      var c=ebId(u8,q);if(!c)break;var d=ebSize(u8,q+c.len);if(!d||d.unknown)break;var ds2=q+c.len+d.len;
+      if(c.id===0x1549A966&&!info)info={szStart:q+c.len,szLen:d.len,start:ds2,size:d.size};
+      else if(c.id===0x114D9B74&&!seek)seek={hdr:q,idLen:c.len,szLen:d.len,size:d.size};
+      else if(c.id===0x1C53BB6B&&!cues)cues={hdr:q,idLen:c.len,szLen:d.len,size:d.size};
+      q=ds2+d.size;
+    }
+    if(!info)return null;
+    var scale=1000000,dur=null,r=info.start,end=info.start+info.size;
+    while(r<end-2){
+      var e=ebId(u8,r);if(!e)break;var f=ebSize(u8,r+e.len);if(!f||f.unknown)break;var ds3=r+e.len+f.len;
+      if(e.id===0x2AD7B1)scale=ebUint(u8,ds3,f.size)||1000000;
+      if(e.id===0x4489)dur={start:ds3,size:f.size};
+      r=ds3+f.size;
+    }
+    var val=ms*1000000/scale;
+    if(dur){
+      if(dur.size!==4&&dur.size!==8)return null;
+      var dv=new DataView(u8.buffer,u8.byteOffset+dur.start,dur.size);
+      var cur=dur.size===8?dv.getFloat64(0,false):dv.getFloat32(0,false);
+      if(cur>0)return{changed:false,buf:buf};
+      if(dur.size===8)dv.setFloat64(0,val,false);else dv.setFloat32(0,val,false);
+      return{changed:true,buf:u8.buffer};
+    }
+    var at=info.start+info.size,el=new Uint8Array(11);
+    el[0]=0x44;el[1]=0x89;el[2]=0x88;new DataView(el.buffer).setFloat64(3,val,false);
+    var out=new Uint8Array(u8.length+11);
+    out.set(u8.subarray(0,at),0);out.set(el,at);out.set(u8.subarray(at),at+11);
+    if(!ebPutSize(out,info.szStart,info.szLen,info.size+11))return null;
+    if(!seg.unknown&&!ebPutSize(out,seg.szStart,seg.szLen,seg.size+11))return null;
+    if(seek)ebVoid(out,seek.hdr+(seek.hdr>at?11:0),seek.idLen,seek.szLen,seek.size);
+    if(cues)ebVoid(out,cues.hdr+(cues.hdr>at?11:0),cues.idLen,cues.szLen,cues.size);
+    return{changed:true,buf:out.buffer};
+  }catch(e){return null}
+}
+/* ---------- экспортный канвас ---------- */
 function makeExport(maxSide){
-  var m=Math.max(2,maxSide||2048);
+  var m=Math.max(2,maxSide||1280);
   var k=Math.min(1,m/Math.max(src.width,src.height));
   var cv=document.createElement('canvas');
   cv.width=Math.max(2,Math.round(src.width*k));cv.height=Math.max(2,Math.round(src.height*k));
@@ -572,11 +659,79 @@ function renderExport(dt){
   ctx=EXP.ctx;W=EXP.cv.width;H=EXP.cv.height;
   FIT.scale=W/src.width;dpr=1;PXK=W/(_W||W);SEAM=1;G.quality=Math.max(_q,EXP_Q);
   render(dt,true);
+  if(recording)expFrames++;
   ctx=_c;W=_W;H=_H;FIT.scale=_s;dpr=_d;G.quality=_q;PXK=_p;SEAM=_m;
 }
-function recDims(){var m=+$('recRes').value||2048;var k=Math.min(1,m/Math.max(src.width,src.height));return[Math.max(2,Math.round(src.width*k)),Math.max(2,Math.round(src.height*k))]}
-function syncRecTag(){if(!src){$('recTag').textContent='—';return}var d=recDims();$('recTag').textContent=d[0]+'×'+d[1]}
+function recDims(){var m=+$('recRes').value||1280;var k=Math.min(1,m/Math.max(src.width,src.height));return[Math.max(2,Math.round(src.width*k)),Math.max(2,Math.round(src.height*k))]}
+function syncRecTag(){if(!src){$('recTag').textContent='—';return}var d=recDims();$('recTag').textContent=d[0]+'×'+d[1]+' · '+$('recFpsSel').value+' fps'}
 $('recRes').addEventListener('change',syncRecTag);
+$('recFpsSel').addEventListener('change',syncRecTag);
+function isMobile(){return (window.matchMedia&&window.matchMedia('(pointer:coarse)').matches)||window.innerWidth<900}
+function pickMime(pref){
+  var list;
+  if(pref==='vp9')list=['video/webm;codecs=vp9','video/webm'];
+  else if(pref==='vp8')list=['video/webm;codecs=vp8','video/webm'];
+  else list=isMobile()?['video/webm;codecs=vp8','video/webm;codecs=vp9','video/webm']:['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+  list=list.concat(['video/mp4']);
+  for(var i=0;i<list.length;i++)if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(list[i]))return list[i];
+  return '';
+}
+/* ---------- панель результата ---------- */
+var lastExport=null;
+function hideResult(){
+  $('exportResult').classList.add('hide');
+  var v=$('resVideo');try{v.pause()}catch(e){}
+  v.removeAttribute('src');try{v.load()}catch(e){}
+  if(lastExport){URL.revokeObjectURL(lastExport.url);lastExport=null}
+}
+$('resClose').addEventListener('click',hideResult);
+$('resSave').addEventListener('click',function(){if(lastExport)download(lastExport.blob,lastExport.name);else toast('Нечего сохранять','err')});
+function showResult(blob,name,meta,note,cls){
+  if(lastExport)URL.revokeObjectURL(lastExport.url);
+  var url=URL.createObjectURL(blob);
+  lastExport={blob:blob,url:url,name:name};
+  $('exportResult').classList.remove('hide');
+  var v=$('resVideo');v.src=url;try{v.load()}catch(e){}
+  var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
+  var m=$('resMeta');m.innerHTML='';
+  meta.forEach(function(pair){
+    var d=document.createElement('div');
+    var s=document.createElement('span');s.textContent=pair[0]+' ';
+    var b=document.createElement('b');b.textContent=pair[1];
+    d.append(s,b);m.appendChild(d);
+  });
+  var n=document.createElement('div');n.className='res-note '+cls;n.textContent=note;m.appendChild(n);
+}
+function finishExport(blob,rawType,real,want,w,h,frames,errTxt){
+  var isWebm=rawType.indexOf('webm')>=0||rawType.indexOf('matroska')>=0;
+  var ext=rawType.indexOf('mp4')>=0?'mp4':'webm';
+  var efps=frames/Math.max(.001,real);
+  function done(outBlob,fixed){
+    var note,cls;
+    if(errTxt){note='Энкодер сообщил ошибку: '+errTxt+'. Выбери кодек VP8 и разрешение 960.';cls='err'}
+    else if(real<want*.9){note='Запись оборвалась на '+real.toFixed(1)+' с из '+want+'. Это лимит мобильного энкодера — поставь 960 или 640 и повтори.';cls='err'}
+    else if(efps<12){note='Мало кадров: '+efps.toFixed(0)+' fps. Видео будет дёргаться — снизь разрешение или число областей.';cls='warn'}
+    else if(fixed){note='Длительность вписана в файл — галерея покажет верную длину.';cls='ok'}
+    else if(isWebm){note='Длительность вписать не удалось. Файл рабочий, но плеер может показать неверную длину.';cls='warn'}
+    else{note='Записан MP4. Если длина отображается неверно — выбери кодек VP8.';cls='warn'}
+    var codec=rawType.indexOf('vp9')>=0?'VP9':rawType.indexOf('vp8')>=0?'VP8':rawType.indexOf('mp4')>=0?'MP4':'—';
+    showResult(outBlob,'ozhivlenie.'+ext,[
+      ['Разрешение',w+'×'+h],['Длина',real.toFixed(1)+' с'],
+      ['Кадров',frames+' ('+efps.toFixed(0)+' fps)'],['Размер',(outBlob.size/1048576).toFixed(2)+' МБ'],
+      ['Кодек',codec+' · '+ext.toUpperCase()]
+    ],note,cls);
+    download(outBlob,'ozhivlenie.'+ext);
+    if(cls==='err')toast('Запись с проблемой — смотри панель ниже','err');
+    else toast('Готово: '+w+'×'+h+' · '+real.toFixed(1)+' с ✦','ok');
+  }
+  if(!isWebm){done(blob,false);return}
+  blob.arrayBuffer().then(function(buf){
+    var res=fixWebmDuration(buf,real*1000),fixed=false,out=blob;
+    if(res&&res.changed){out=new Blob([res.buf],{type:rawType});fixed=true}
+    else if(res&&!res.changed)fixed=true;
+    done(out,fixed);
+  }).catch(function(){done(blob,false)});
+}
 $('btnPng').addEventListener('click',function(){
   if(!src){toast('Сначала загрузи фото','err');return}
   if(recording){toast('Идёт запись видео','err');return}
@@ -589,27 +744,41 @@ $('btnRec').addEventListener('click',function(){
   if(!canRec){toast('Браузер не пишет видео — сохрани PNG','err');return}
   if(recording)return;
   if(!src){toast('Сначала загрузи фото','err');return}
-  var dur=+$('recDur').value,fps=30,mime='';
-  ['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm','video/mp4'].some(function(m){if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m)){mime=m;return true}return false});
-  EXP=makeExport(+$('recRes').value||2048);
+  var dur=+$('recDur').value,fps=+$('recFpsSel').value||30;
+  var mime=pickMime($('recCodec').value);
+  EXP=makeExport(+$('recRes').value||1280);
   var ew=EXP.cv.width,eh=EXP.cv.height;
-  var bits=Math.min(40e6,Math.max(6e6,Math.round(ew*eh*fps*.25)));
+  var bits=Math.min(40e6,Math.max(4e6,Math.round(ew*eh*fps*.25)));
   var stream,rec;
   try{stream=EXP.cv.captureStream(fps);rec=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:bits}:{videoBitsPerSecond:bits})}
   catch(e){EXP=null;toast('Запись не запустилась','err');return}
-  var chunks=[],cd=0;
+  hideResult();
+  var chunks=[],cd=0,t0=0,errTxt='',frames0=expFrames;
   rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
-  rec.onstop=function(){recording=false;$('btnRec').disabled=false;$('recBadge').classList.remove('on');clearInterval(cd);
-    stream.getTracks().forEach(function(tr){tr.stop()});EXP=null;resize();
-    if(chunks.length){var ext=(rec.mimeType||mime||'webm').indexOf('mp4')>=0?'mp4':'webm';download(new Blob(chunks,{type:rec.mimeType||mime||'video/webm'}),'ozhivlenie.'+ext);toast('Видео '+ew+'×'+eh+' сохранено ✦','ok')}else toast('Не записалось','err')};
-  rec.onerror=function(){try{rec.stop()}catch(e){}};
-  recording=true;$('btnRec').disabled=true;$('recBadge').classList.add('on');
+  rec.onstop=function(){
+    var real=(performance.now()-t0)/1000;
+    recording=false;$('btnRec').disabled=false;$('recBadge').classList.remove('on');$('recBar').classList.remove('on');clearInterval(cd);
+    stream.getTracks().forEach(function(tr){tr.stop()});
+    var frames=expFrames-frames0;EXP=null;resize();
+    if(!chunks.length){toast('Не записалось'+(errTxt?' — '+errTxt:''),'err');return}
+    finishExport(new Blob(chunks,{type:rec.mimeType||mime||'video/webm'}),rec.mimeType||mime||'video/webm',real,dur,ew,eh,frames,errTxt);
+  };
+  rec.onerror=function(e){errTxt=(e&&e.error&&e.error.name)||'сбой энкодера';try{rec.stop()}catch(_){}};
+  recording=true;$('btnRec').disabled=true;$('recBadge').classList.add('on');$('recBar').classList.add('on');
+  $('recBar').firstElementChild.style.width='0%';
   if(paused)setPaused(false);
   renderExport(0);
   var end=performance.now()+dur*1000;
-  function tick(){$('recTime').textContent='0:'+String(Math.ceil(Math.max(0,end-performance.now())/1000)).padStart(2,'0');$('recFps').textContent=fpsVal+' fps · '+ew+'×'+eh}
-  tick();cd=setInterval(tick,250);
-  rec.start(250);setTimeout(function(){if(rec.state!=='inactive')rec.stop()},dur*1000);
+  function tick(){
+    var left=Math.max(0,end-performance.now()),pr=Math.min(1,1-left/(dur*1000));
+    $('recTime').textContent='0:'+String(Math.ceil(left/1000)).padStart(2,'0');
+    $('recFps').textContent=fpsVal+' fps · '+ew+'×'+eh;
+    $('recBar').firstElementChild.style.width=(pr*100).toFixed(1)+'%';
+  }
+  tick();cd=setInterval(tick,200);
+  t0=performance.now();
+  rec.start();
+  setTimeout(function(){if(rec.state!=='inactive')rec.stop()},dur*1000);
   toast('Пишу '+ew+'×'+eh+' · '+Math.round(bits/1e6)+' Мбит/с');
 });
 /* loop */
